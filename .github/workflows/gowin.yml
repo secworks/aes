@@ -6,14 +6,26 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-gowin:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
       - uses: YosysHQ/setup-oss-cad-suite@v4
         with:
+          version: '2026-11-29'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Log tool versions
+        run: |
+          yosys -V
+          nextpnr-himbaechel --version
       - name: Synthesis
         shell: bash
         run: |
