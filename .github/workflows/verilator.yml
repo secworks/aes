@@ -38,5 +38,5 @@ jobs:
           python --version
           fusesoc --version
           python -c 'from importlib.metadata import version; print("Edalize", version("edalize"))'
-      - run: fusesoc library add $REPO $GITHUB_WORKSPACE/$REPO
-      - run: fusesoc run --target=lint $VLNV
+      - run: fusesoc library add "$REPO" "$GITHUB_WORKSPACE/$REPO"
+      - run: fusesoc run --target=lint "$VLNV"
