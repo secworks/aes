@@ -1,6 +1,9 @@
 name: build-artix7
 on:
   push:
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
 jobs:
