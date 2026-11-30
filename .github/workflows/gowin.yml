@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          nextpnr-himbaechel --device GW2A-LV18PG256C8/I7 --json aes.json --write aes-routed.json --freq 10 --vopt family=GW2A-18 2>&1 | tee pnr.log
+          nextpnr-himbaechel --device GW2A-LV18PG256C8/I7 --json aes.json --write aes-routed.json --freq 10 --vopt family=GW2A-18 --vopt cst=.github/workflows/aes.cst 2>&1 | tee pnr.log
       - uses: actions/upload-artifact@v6
         if: always()
         with:
