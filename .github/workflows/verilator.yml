@@ -1,14 +1,21 @@
 name: lint-verilator
 on:
   push:
-  pull_request:
     branches:
       - master
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint-verilator:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       REPO : aes
       VLNV : secworks:crypto:aes
@@ -17,10 +24,19 @@ jobs:
         uses: actions/checkout@v6
         with:
           path: aes
-      - run: sudo apt install verilator
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: '2026-11-29'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: pip3 install fusesoc==2.4.7 edalize==0.6.8
-      - run: fusesoc library add $REPO $GITHUB_WORKSPACE/$REPO
-      - run: fusesoc run --target=lint $VLNV
+      - name: Log tool versions
+        run: |
+          verilator --version
+          python --version
+          fusesoc --version
+          python -c 'from importlib.metadata import version; print("Edalize", version("edalize"))'
+      - run: fusesoc library add "$REPO" "$GITHUB_WORKSPACE/$REPO"
+      - run: fusesoc run --target=lint "$VLNV"

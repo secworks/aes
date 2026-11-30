@@ -1,22 +1,35 @@
 name: build-artix7
 on:
   push:
-  pull_request:
     branches:
       - master
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-artix7:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - uses: YosysHQ/setup-oss-cad-suite@v4
         with:
+          version: '2026-11-29'
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Log tool versions
+        run: |
+          yosys -V
       - name: Synthesis
         shell: bash
-        run: yosys -p 'read_verilog src/rtl/aes_core.v src/rtl/aes.v src/rtl/aes_key_mem.v src/rtl/aes_encipher_block.v src/rtl/aes_inv_sbox.v src/rtl/aes_sbox.v src/rtl/aes_decipher_block.v; synth_xilinx -family xc7 -top aes; stat; write_json aes.json' 2>&1 | tee synth.log
+        run: |
+          set -o pipefail
+          yosys -p 'read_verilog src/rtl/aes_core.v src/rtl/aes.v src/rtl/aes_key_mem.v src/rtl/aes_encipher_block.v src/rtl/aes_inv_sbox.v src/rtl/aes_sbox.v src/rtl/aes_decipher_block.v; synth_xilinx -family xc7 -top aes; stat; write_json aes.json' 2>&1 | tee synth.log
       - uses: actions/upload-artifact@v6
         if: always()
         with:

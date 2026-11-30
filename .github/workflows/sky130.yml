@@ -1,14 +1,17 @@
 name: build-librelane-sky130
 on:
-  push:
-  pull_request:
-    branches:
-      - master
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-aes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repo
         uses: actions/checkout@v6
@@ -17,4 +20,22 @@ jobs:
           python-version: '3.12'
       # LibreLane selects the Sky130 PDK revision pinned in this release.
       - run: pip install librelane==3.0.6
-      - run: librelane --docker-no-tty --dockerized --flow Classic data/sky130.yaml
+      - name: Log tool versions
+        run: |
+          python --version
+          docker --version
+          librelane --version
+      - name: Build Sky130
+        shell: bash
+        run: |
+          librelane --docker-no-tty --dockerized --flow Classic data/sky130.yaml 2>&1 | tee sky130-build.log
+      - name: Upload Sky130 reports
+        uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: sky130-reports
+          path: |
+            sky130-build.log
+            data/runs/**/*-openroad-sta*/**/*.rpt
+            data/runs/**/final/metrics.json
+          if-no-files-found: warn
