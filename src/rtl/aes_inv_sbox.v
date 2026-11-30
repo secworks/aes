@@ -47,6 +47,7 @@ module aes_inv_sbox(
   // The inverse sbox array.
   //----------------------------------------------------------------
   // Entries are listed in order, 8'h00 first. Entry i is SBOX[8 * i +: 8].
+  /* verilator lint_off ASCRANGE */
   localparam [0 : 2047] INV_SBOX = {
     8'h52, 8'h09, 8'h6a, 8'hd5, 8'h30, 8'h36, 8'ha5, 8'h38, 8'hbf, 8'h40, 8'ha3, 8'h9e, 8'h81, 8'hf3, 8'hd7, 8'hfb, // 8'h00 - 8'h0f
     8'h7c, 8'he3, 8'h39, 8'h82, 8'h9b, 8'h2f, 8'hff, 8'h87, 8'h34, 8'h8e, 8'h43, 8'h44, 8'hc4, 8'hde, 8'he9, 8'hcb, // 8'h10 - 8'h1f
@@ -65,6 +66,7 @@ module aes_inv_sbox(
     8'ha0, 8'he0, 8'h3b, 8'h4d, 8'hae, 8'h2a, 8'hf5, 8'hb0, 8'hc8, 8'heb, 8'hbb, 8'h3c, 8'h83, 8'h53, 8'h99, 8'h61, // 8'he0 - 8'hef
     8'h17, 8'h2b, 8'h04, 8'h7e, 8'hba, 8'h77, 8'hd6, 8'h26, 8'he1, 8'h69, 8'h14, 8'h63, 8'h55, 8'h21, 8'h0c, 8'h7d  // 8'hf0 - 8'hff
   };
+  /* verilator lint_on ASCRANGE */
 
   //----------------------------------------------------------------
   // Four parallel muxes.
