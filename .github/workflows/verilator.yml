@@ -1,0 +1,23 @@
+name: lint-verilator
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  lint-verilator:
+    runs-on: ubuntu-latest
+    env:
+      REPO : aes
+      VLNV : secworks:crypto:aes
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+        with:
+          path: aes
+      - run: sudo apt install verilator
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip3 install fusesoc==2.4.7 edalize==0.6.8
+      - run: fusesoc library add $REPO $GITHUB_WORKSPACE/$REPO
+      - run: fusesoc run --target=lint $VLNV

@@ -1,0 +1,27 @@
+name: build-ice40
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-ice40:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Synthesis
+        shell: bash
+        run: yosys -p 'read_verilog src/rtl/aes_core.v src/rtl/aes.v src/rtl/aes_key_mem.v src/rtl/aes_encipher_block.v src/rtl/aes_inv_sbox.v src/rtl/aes_sbox.v src/rtl/aes_decipher_block.v; synth_ice40 -top aes -json aes.json' 2>&1 | tee synth.log
+      - name: Place and route
+        shell: bash
+        run: nextpnr-ice40 --hx8k --package ct256 --json aes.json --asc aes.asc --freq 10 --pcf-allow-unconstrained 2>&1 | tee pnr.log
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: fpga-ice40
+          path: |
+            *.log
+            aes.json
+          if-no-files-found: warn
