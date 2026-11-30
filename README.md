@@ -1,3 +1,8 @@
+aes
+===
+Verilog implementation of the [symmetric block cipher AES (NIST FIPS 197)](http://csrc.nist.gov/publications/fips/fips197/fips-197.pdf).
+
+### Actions
 [![Icarus Verilog](https://github.com/secworks/aes/actions/workflows/icarus.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/icarus.yml)
 [![Verilator lint](https://github.com/secworks/aes/actions/workflows/verilator.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/verilator.yml)
 [![Lattice iCE40](https://github.com/secworks/aes/actions/workflows/ice40.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/ice40.yml)
@@ -6,10 +11,9 @@
 [![AMD Artix-7](https://github.com/secworks/aes/actions/workflows/artix7.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/artix7.yml)
 [![LibreLane SKY130](https://github.com/secworks/aes/actions/workflows/sky130.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/sky130.yml)
 
-aes
-===
-
-Verilog implementation of the [symmetric block cipher AES (NIST FIPS 197)](http://csrc.nist.gov/publications/fips/fips197/fips-197.pdf).
+### Powered by
+[![FuseSoC](https://img.shields.io/badge/Powered%20by-FuseSoC-blue)](https://github.com/olofk/fusesoc)
+[![Edalize](https://img.shields.io/badge/Powered%20by-Edalize-blue)](https://github.com/olofk/edalize)
 
 
 ## Status ##
