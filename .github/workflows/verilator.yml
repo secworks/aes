@@ -1,6 +1,9 @@
 name: lint-verilator
 on:
   push:
+    branches:
+      - master
+  pull_request:
   workflow_dispatch:
 
 jobs:
