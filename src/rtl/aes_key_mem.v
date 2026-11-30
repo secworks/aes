@@ -110,7 +110,9 @@ module aes_key_mem(
   //----------------------------------------------------------------
   // Wires.
   //----------------------------------------------------------------
+  /* verilator lint_off UNOPTFLAT */
   reg [31 : 0]  tmp_sboxw;
+  /* verilator lint_on UNOPTFLAT */
   reg           round_key_update;
   reg [127 : 0] tmp_round_key;
 

@@ -59,7 +59,9 @@ module aes_decipher_block(
   //----------------------------------------------------------------
   // Internal constant and parameter definitions.
   //----------------------------------------------------------------
+/* verilator lint_off UNUSEDPARAM */
   localparam AES_128_BIT_KEY = 1'h0;
+/* verilator lint_on UNUSEDPARAM */
   localparam AES_256_BIT_KEY = 1'h1;
 
   localparam AES128_ROUNDS = 4'ha;
@@ -226,7 +228,9 @@ module aes_decipher_block(
   //----------------------------------------------------------------
   // Wires.
   //----------------------------------------------------------------
+  /* verilator lint_off UNOPTFLAT */
   reg [31 : 0]  tmp_sboxw;
+  /* verilator lint_on UNOPTFLAT */
   wire [31 : 0] new_sboxw;
   reg [2 : 0]   update_type;
 
