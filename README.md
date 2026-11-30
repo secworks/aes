@@ -1,4 +1,10 @@
-[![build-librelane-sky130](https://github.com/secworks/aes/actions/workflows/ci.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/ci.yml)
+[![Icarus Verilog](https://github.com/secworks/aes/actions/workflows/icarus.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/icarus.yml)
+[![Verilator lint](https://github.com/secworks/aes/actions/workflows/verilator.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/verilator.yml)
+[![Lattice iCE40](https://github.com/secworks/aes/actions/workflows/ice40.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/ice40.yml)
+[![Lattice ECP5](https://github.com/secworks/aes/actions/workflows/ecp5.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/ecp5.yml)
+[![Gowin](https://github.com/secworks/aes/actions/workflows/gowin.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/gowin.yml)
+[![AMD Artix-7](https://github.com/secworks/aes/actions/workflows/artix7.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/artix7.yml)
+[![LibreLane SKY130](https://github.com/secworks/aes/actions/workflows/sky130.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/sky130.yml)
 
 aes
 ===
