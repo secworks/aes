@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [ice40, ecp5]
+        target: [ice40, ecp5, gowin]
     env:
       REPO: aes
       VLNV: secworks:crypto:aes
@@ -74,7 +74,15 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: pip3 install fusesoc==2.4.7 edalize==0.6.8
       - run: fusesoc library add $REPO $GITHUB_WORKSPACE/$REPO
-      - run: fusesoc run --target=${{ matrix.target }} --setup --build $VLNV
+      - name: Build FPGA
+        if: matrix.target != 'gowin'
+        run: fusesoc run --target=${{ matrix.target }} --setup --build $VLNV
+      # Current Apicula uses Himbaechel rather than legacy nextpnr-gowin.
+      - name: Build Gowin FPGA
+        if: matrix.target == 'gowin'
+        run: |
+          yosys -p 'read_verilog aes/src/rtl/*.v; synth_gowin -top aes -json gowin.json' | tee gowin-synth.log
+          nextpnr-himbaechel --device GW2A-LV18PG256C8/I7 --json gowin.json --write gowin-routed.json --freq 10 --vopt family=GW2A-18 --vopt allow-unconstrained 2>&1 | tee gowin-pnr.log
       - name: Upload FPGA build reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -83,4 +91,23 @@ jobs:
           path: |
             build/**/next.log
             build/**/*.log
+            gowin-*.log
           if-no-files-found: warn
+
+  build-artix7:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      # Synthesis-only until an F4PGA device database and P&R tools are installed.
+      - name: Synthesize Artix-7
+        run: yosys -p 'read_verilog src/rtl/*.v; synth_xilinx -family xc7 -top aes; stat; write_json artix7.json' | tee artix7-synth.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fpga-artix7
+          path: |
+            artix7-synth.log
+            artix7.json

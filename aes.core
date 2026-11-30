@@ -74,3 +74,21 @@ targets:
       nextpnr_options: [--85k, --package, CABGA381, --speed, '6', --freq, '10', --lpf-allow-unconstrained]
     filesets: [rtl]
     toplevel: aes
+
+  gowin:
+    flow: apicula
+    flow_options:
+      device: GW2A-LV18PG256C8/I7
+      device_family: GW2A-18
+      nextpnr_options: [--freq, '10']
+    filesets: [rtl]
+    toplevel: aes
+
+  artix7:
+    flow: f4pga
+    flow_options:
+      device: artix7
+      part: xc7a100tcsg324-1
+      pnr: vpr
+    filesets: [rtl]
+    toplevel: aes
