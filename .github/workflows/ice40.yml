@@ -13,7 +13,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Synthesis
         shell: bash
-        run: yosys -p 'read_verilog src/rtl/aes_core.v src/rtl/aes.v src/rtl/aes_key_mem.v src/rtl/aes_encipher_block.v src/rtl/aes_inv_sbox.v src/rtl/aes_sbox.v src/rtl/aes_decipher_block.v; synth_ice40 -top aes -json aes.json' 2>&1 | tee synth.log
+        run: |
+          set -o pipefail
+          yosys -p 'read_verilog src/rtl/aes_core.v src/rtl/aes.v src/rtl/aes_key_mem.v src/rtl/aes_encipher_block.v src/rtl/aes_inv_sbox.v src/rtl/aes_sbox.v src/rtl/aes_decipher_block.v; synth_ice40 -top aes -json aes.json' 2>&1 | tee synth.log
       - uses: actions/upload-artifact@v6
         if: always()
         with:
