@@ -1,0 +1,17 @@
+name: build-librelane-sky130
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-aes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      # LibreLane selects the Sky130 PDK revision pinned in this release.
+      - run: pip install librelane==3.0.6
+      - run: librelane --docker-no-tty --dockerized --flow Classic data/sky130.yaml
