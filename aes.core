@@ -25,27 +25,21 @@ filesets:
       - src/tb/tb_aes_encipher_block.v
     file_type : verilogSource
 
-  openlane: {files : [data/sky130.tcl : {file_type : tclSource}]}
-
 targets:
   default:
     filesets: [rtl]
 
   lint:
-    default_tool : verilator
+    flow: lint
+    flow_options:
+      tool: verilator
     filesets : [rtl]
-    tools:
-      verilator:
-        mode : lint-only
     toplevel : aes
 
-  sky130:
-    default_tool: openlane
-    filesets: [rtl, openlane]
-    toplevel: aes
-
   tb_aes: &tb
-    default_tool: icarus
+    flow: sim
+    flow_options:
+      tool: icarus
     filesets: [rtl, tb]
     toplevel : tb_aes
 
@@ -64,3 +58,19 @@ targets:
   tb_aes_encipher_block:
     <<: *tb
     toplevel : tb_aes_encipher_block
+
+  ice40:
+    flow: icestorm
+    flow_options:
+      pnr: next
+      nextpnr_options: [--hx8k, --package, ct256, --freq, '10', --pcf-allow-unconstrained]
+    filesets: [rtl]
+    toplevel: aes
+
+  ecp5:
+    flow: trellis
+    flow_options:
+      pnr: next
+      nextpnr_options: [--85k, --package, CABGA381, --speed, '6', --freq, '10', --lpf-allow-unconstrained]
+    filesets: [rtl]
+    toplevel: aes
