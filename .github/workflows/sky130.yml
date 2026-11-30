@@ -1,9 +1,5 @@
 name: build-librelane-sky130
 on:
-  push:
-    branches:
-      - master
-  pull_request:
   workflow_dispatch:
 
 permissions:

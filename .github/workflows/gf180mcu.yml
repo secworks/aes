@@ -1,0 +1,41 @@
+name: build-librelane-gf180mcu
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-aes:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      # LibreLane selects the GF180MCU PDK revision pinned in this release.
+      - run: pip install librelane==3.0.6
+      - name: Log tool versions
+        run: |
+          python --version
+          docker --version
+          librelane --version
+      - name: Build GF180MCU
+        shell: bash
+        run: |
+          librelane --docker-no-tty --dockerized --flow Classic data/gf180mcu.yaml 2>&1 | tee gf180mcu-build.log
+      - name: Upload GF180MCU reports
+        uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: gf180mcu-reports
+          path: |
+            gf180mcu-build.log
+            data/runs/**/*-openroad-sta*/**/*.rpt
+            data/runs/**/final/metrics.json
+          if-no-files-found: warn

@@ -1,0 +1,5 @@
+DESIGN_NAME: aes
+PDK: gf180mcuD
+VERILOG_FILES: dir::../src/rtl/*.v
+CLOCK_PORT: clk
+CLOCK_PERIOD: 100 # ns (10 MHz)
