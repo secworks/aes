@@ -62,7 +62,9 @@ module aes_encipher_block(
   //----------------------------------------------------------------
   // Internal constant and parameter definitions.
   //----------------------------------------------------------------
+/* verilator lint_off UNUSEDPARAM */
   localparam AES_128_BIT_KEY = 1'h0;
+/* verilator lint_on UNUSEDPARAM */
   localparam AES_256_BIT_KEY = 1'h1;
 
   localparam AES128_ROUNDS = 4'ha;
