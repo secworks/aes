@@ -29,4 +29,17 @@ jobs:
           python --version
           docker --version
           librelane --version
-      - run: librelane --docker-no-tty --dockerized --flow Classic data/sky130.yaml
+      - name: Build Sky130
+        shell: bash
+        run: |
+          librelane --docker-no-tty --dockerized --flow Classic data/sky130.yaml 2>&1 | tee sky130-build.log
+      - name: Upload Sky130 reports
+        uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: sky130-reports
+          path: |
+            sky130-build.log
+            data/runs/**/*-openroad-sta*/**/*.rpt
+            data/runs/**/final/metrics.json
+          if-no-files-found: warn
