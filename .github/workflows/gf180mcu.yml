@@ -28,7 +28,7 @@ jobs:
       - name: Build GF180MCU
         shell: bash
         run: |
-          librelane --docker-no-tty --dockerized --flow Classic data/gf180mcu.yaml 2>&1 | tee gf180mcu-build.log
+          librelane --docker-no-tty --dockerized --pdk gf180mcuD --flow Classic data/gf180mcu.yaml 2>&1 | tee gf180mcu-build.log
       - name: Upload GF180MCU reports
         uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
