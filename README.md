@@ -10,8 +10,8 @@ Verilog implementation of the [symmetric block cipher AES (NIST FIPS 197)](http:
 [![Gowin](https://github.com/secworks/aes/actions/workflows/gowin.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/gowin.yml)
 [![AMD Artix-7](https://github.com/secworks/aes/actions/workflows/artix7.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/artix7.yml)
 [![LibreLane SKY130](https://github.com/secworks/aes/actions/workflows/sky130.yml/badge.svg?branch=master&event=push)](https://github.com/secworks/aes/actions/workflows/sky130.yml)
+[![LibreLane GF180MCU](https://github.com/secworks/aes/actions/workflows/gf180mcu.yml/badge.svg?branch=master&event=workflow_dispatch)](https://github.com/secworks/aes/actions/workflows/gf180mcu.yml)
 
-### Powered by
 [![FuseSoC](https://img.shields.io/badge/Powered%20by-FuseSoC-blue)](https://github.com/olofk/fusesoc)
 [![Edalize](https://img.shields.io/badge/Powered%20by-Edalize-blue)](https://github.com/olofk/edalize)
 
