@@ -647,7 +647,14 @@ module tb_aes_key_mem();
       $display("");
       $display("   -= Testbench for aes key mem completed =-");
       $display("    =======================================");
-      $finish;
+      if (error_ctr == 0)
+        begin
+          $finish;
+        end
+      else
+        begin
+          $fatal(1);
+        end
     end // aes_key_mem_test
 endmodule // tb_aes_key_mem
 

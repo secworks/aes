@@ -566,7 +566,14 @@ module tb_aes();
       $display("   -= Testbench for AES completed =-");
       $display("    ===============================");
       $display("");
-      $finish;
+      if (error_ctr == 0)
+        begin
+          $finish;
+        end
+      else
+        begin
+          $fatal(1);
+        end
     end // main
 endmodule // tb_aes
 
