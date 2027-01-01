@@ -92,7 +92,8 @@ module tb_aes_core();
                .keylen(tb_keylen),
 
                .block(tb_block),
-               .result(tb_result)
+               .result(tb_result),
+               .result_valid(tb_result_valid)
               );
 
 
@@ -293,6 +294,8 @@ module tb_aes_core();
                                   input           key_length,
                                   input [127 : 0] block,
                                   input [127 : 0] expected);
+   reg valid_while_busy;
+
    begin
      $display("*** TC %0d ECB mode test started.", tc_number);
      tc_ctr = tc_ctr + 1;
@@ -317,9 +320,14 @@ module tb_aes_core();
      tb_next = 1;
      #(2 * CLK_PERIOD);
      tb_next = 0;
+
+     // result_valid must be 0 while the block is processed
+     // and 1 when the core is ready.
+     valid_while_busy = tb_result_valid;
      wait_ready();
 
-     if (tb_result == expected)
+     if ((tb_result == expected) &&
+         (valid_while_busy === 1'b0) && (tb_result_valid === 1'b1))
        begin
          $display("*** TC %0d successful.", tc_number);
          $display("");
@@ -329,6 +337,8 @@ module tb_aes_core();
          $display("*** ERROR: TC %0d NOT successful.", tc_number);
          $display("Expected: 0x%032x", expected);
          $display("Got:      0x%032x", tb_result);
+         $display("result_valid: 0x%01x while processing, 0x%01x when ready",
+                  valid_while_busy, tb_result_valid);
          $display("");
 
          error_ctr = error_ctr + 1;
