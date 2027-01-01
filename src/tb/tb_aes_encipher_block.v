@@ -557,7 +557,14 @@ module tb_aes_encipher_block();
       $display("");
       $display("   -= Testbench for aes encipher block completed =-");
       $display("     ============================================");
-      $finish;
+      if (error_ctr == 0)
+        begin
+          $finish;
+        end
+      else
+        begin
+          $fatal(1);
+        end
     end // tb_aes_encipher_block
 endmodule // tb_aes_encipher_block
 

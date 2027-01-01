@@ -401,7 +401,14 @@ module tb_aes_decipher_block();
       $display("   -= Testbench for aes decipher block completed =-");
       $display("     ============================================");
       $display("");
-      $finish;
+      if (error_ctr == 0)
+        begin
+          $finish;
+        end
+      else
+        begin
+          $fatal(1);
+        end
     end // aes_core_test
 endmodule // tb_aes_decipher_block
 

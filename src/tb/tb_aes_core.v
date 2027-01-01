@@ -490,7 +490,14 @@ module tb_aes_core();
       $display("   -= Testbench for aes core cmpleted =-");
       $display("     =================================");
       $display("");
-      $finish;
+      if (error_ctr == 0)
+        begin
+          $finish;
+        end
+      else
+        begin
+          $fatal(1);
+        end
     end // aes_core_test
 endmodule // tb_aes_core
 
